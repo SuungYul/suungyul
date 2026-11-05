@@ -194,6 +194,7 @@
   .proj-kicker{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
   .proj-title{font-size:26px;font-weight:800;color:var(--heading);margin-top:7px;letter-spacing:-0.02em}
   .proj-title .ko{color:var(--muted);font-weight:600;font-size:17px;margin-left:10px;letter-spacing:0}
+  @media(max-width:640px){#ai-collaboration .proj-title .ko{display:block;margin:4px 0 0;line-height:1.5}}
   .proj-tagline{margin-top:12px;font-size:16px;color:var(--text);font-weight:500;max-width:800px}
   .team-note{margin-top:12px;font-size:14px;color:var(--muted);font-weight:600}
   .team-note b{color:var(--heading);font-weight:800}
@@ -352,7 +353,7 @@
     <p class="sec-sub">제약·헬스케어 B2B 제품의 DB·API·데이터 배치를 중심으로, 인프라와 사용자 화면까지 직접 연결해 운영합니다.</p>
     <div class="about-grid">
       <div class="about-card reveal">
-        <p><span class="hl">2025.04 입사, 재직 1년 6개월.</span> 모바일 앱 개발로 합류해 서버와 데이터 배치를 인수했습니다. 개발 1명(본인)·PM 1명·디자인 1명 구성에서 꾹과 탁을 개발·운영했고, 레퍼런 포털과 의원급 의료진 수집기를 구현했습니다. 탁은 2026.10 운영 종료·아카이브했습니다.</p>
+        <p><span class="hl">2025.04 입사.</span> 모바일 앱 개발로 합류해 서버와 데이터 배치를 인수했습니다. 개발 1명(본인)·PM 1명·디자인 1명 구성에서 꾹과 탁을 개발·운영했고, 레퍼런 포털과 의원급 의료진 수집기를 구현했습니다. 탁은 2026.10 운영 종료·아카이브했습니다.</p>
         <p>인수한 FastAPI 서버는 4개 파일에 라우팅·로직·SQL이 섞여 있었습니다. 이를 <span class="hl">4계층으로 분리</span>하고 레거시 배치를 <span class="hl">Airflow로 재구축</span>했습니다. DB 실행 계획과 운영 지표로 병목을 확인해 조회 성능과 비용을 개선했습니다.</p>
         <p>기획·마케팅·디자이너와 요구사항을 정리하고 데이터 계약·운영 문서를 남겼습니다. <span class="hl">레퍼런의 단위·통합·E2E 테스트, 수집기의 장애 재현·회귀 테스트</span>로 검증 범위를 넓혔습니다. 수집 결과의 근거와 복구 이력을 보존해 문제를 재현하고 수정합니다.</p>
       </div>
@@ -361,7 +362,7 @@
           <li><span class="ic">🧭</span><div><b>Backend × Data 오너십</b><span>데이터 소스→파이프라인→DB→API→운영까지 직접 수행</span></div></li>
           <li><span class="ic">⚡</span><div><b>성능 엔지니어링</b><span>실행 계획·인덱스·사전집계·비동기 병목 개선</span></div></li>
           <li><span class="ic">🔍</span><div><b>크로스스택 디버깅</b><span>DB 콜레이션·멀티워커 캐시·Flutter 상태·딥링크·한글 조합 입력</span></div></li>
-          <li><span class="ic">🛡️</span><div><b>운영·보안 감각</b><span>무중단 이관·RDS Blue/Green·PII·내부망 보안 이슈 제기</span></div></li>
+          <li><span class="ic">🛡️</span><div><b>운영·보안 감각</b><span>서버 통합·GitLab/DB 업그레이드·HTTPS·보안 설정</span></div></li>
           <li><span class="ic">🔎</span><div><b>판단과 검증</b><span>원인·대안·운영 결과를 기록하고 개선이 필요한 한계도 함께 정리</span></div></li>
         </ul>
       </div>
@@ -394,9 +395,31 @@
           <li>건강보험심사평가원(심평원)의 병원 공공데이터 이상으로 발생한 <b>알림 1,000건 폭주</b>를 병원별 중복 방지와 임계치 기반 프로시저로 차단했습니다.</li>
           <li>다중 워커의 캐시 불일치를 <b>파일 수정시각을 버전 신호로 사용</b>해 해결했습니다. Mixpanel 이벤트 24종을 정의해 사용자 행동을 수집했습니다.</li>
           <li>WAF 탐지로그 <span class="metric-pill">5,045건</span> 분석 → 공격/오탐 분류 + 차단정책 권고, iOS Universal Link 미동작 원인(Apple CDN) 규명.</li>
-          <li>Flutter 앱 A-to-Z 개발·배포·운영 — GetX 상태관리, 딥링크/웹뷰/한글 조합 입력 버그, Crashlytics 관제, MDM 정책 배포.</li>
+          <li><b>Flutter 지도·방문추천·알림 개편.</b> API와 화면을 함께 구현하고 개발 앱 배포·QA를 진행했습니다. 지도 이동은 건수 조회, 목록은 정지 후 요청하도록 분리하고 캐시·중복 요청 병합으로 전송량을 줄였습니다.</li>
         </ul>
         <div class="tech-row"><span class="t">FastAPI</span><span class="t">MariaDB</span><span class="t">Airflow</span><span class="t">GIS Remapping</span><span class="t">Flutter/Dart</span><span class="t">React</span><span class="t">Mixpanel</span><span class="t">Firebase</span><span class="t">AWS</span></div>
+      </div>
+    </article>
+
+    <!-- AI 협업 타깃 추천 -->
+    <article class="proj reveal" id="ai-collaboration">
+      <div class="proj-head">
+        <div class="proj-kicker">AI 업무 서비스 · 2026.10 - 현재 · 개발 환경 배포</div>
+        <div class="proj-title">협업 타깃 추천<span class="ko">소개서에서 방문추천까지</span></div>
+        <p class="proj-tagline"><b>소개서 분석·조건 추천을 병원 추출과 승인·발송 업무로 연결했습니다.</b> 관리자 웹, FastAPI, Flutter 방문추천·알림 화면과 데이터 구조를 구현하고 AWS Bedrock을 연동했습니다.</p>
+        <p class="team-note"><b>담당 범위</b> 기획 요구사항의 기술 설계 · 데이터 · API · 웹·앱 · LLM 연동 · 개발 배포·검증</p>
+        <div class="role-tags"><span>AI · Bedrock</span><span>Backend · FastAPI</span><span>Admin · React</span><span>Mobile · Flutter</span></div>
+      </div>
+      <div class="proj-body">
+        <h5>설계와 구현</h5>
+        <ul class="contrib">
+          <li><b>AI 판단과 업무 규칙의 분리.</b> LLM은 소개서 분석과 조건 후보 추천을 맡습니다. 병원 분류·대상 추출·담당자 배정·카드 문구는 규칙과 SQL로 처리하고 발송 시 정책 버전과 조건 스냅샷을 보존합니다.</li>
+          <li><b>구조화 출력과 사용자 선택.</b> 응답 스키마·허용 코드 검증을 적용하고 학회는 실제 수집 명칭의 유사 후보로 연결합니다. 사용자가 직접 입력한 조건을 보존하며, AI 실패 시 재시도하거나 AI 없이 진행할 수 있습니다.</li>
+          <li><b>승인·예약 발송·앱 진행 상태 연결.</b> 서버에서 회사별 승인 권한과 발송 대상을 재검사하고 동시 수정 충돌을 감지합니다. 담당자 변경과 수락·진행 상태를 웹·앱에 연결했습니다.</li>
+          <li><b>개발 환경 타깃 조회 <span class="metric-pill">1.3초 → 0.06초</span>.</b> 거래 집계 병목을 조건별 캐시로 줄이고 변경 전후 동일 조건의 결과를 대조했습니다. 거래 집계에는 1시간 캐시를 사용하고 담당자 정보는 매번 조회합니다.</li>
+          <li><b>개발 환경 발송 대상 9,000개 병원 저장 <span class="metric-pill">50초 → 0.5초</span>.</b> 승인 시 벌크 INSERT가 행 단위 실행으로 바뀌는 원인을 찾아 처리 구조를 수정했습니다.</li>
+        </ul>
+        <div class="tech-row"><span class="t">AWS Bedrock</span><span class="t">Structured Output</span><span class="t">FastAPI</span><span class="t">MariaDB</span><span class="t">React</span><span class="t">Flutter</span></div>
       </div>
     </article>
 
@@ -673,12 +696,14 @@ def month_windows(start: date, stop: date):
   <div class="wrap">
     <div class="sec-label">Infra · Ops · Beyond Code</div>
     <h2 class="sec-title">코드 너머의 <span class="grad-text">시스템·운영</span></h2>
-    <p class="sec-sub">인프라·배포·데이터 배치를 운영하고, 보안 진단 대응과 시니어 개발자 채용 면접에 참여했습니다.</p>
+    <p class="sec-sub">서버 사용량과 요청·배포 결과를 확인하며 인프라를 통합하고, GitLab·DB 업그레이드와 HTTPS 적용으로 개발 기반을 보강했습니다.</p>
     <div class="ops-grid">
       <div class="ops-card reveal"><span class="tag">CI/CD</span><b>사내 최초 GitLab CI/CD 도입</b><p>운영 대상 EC2의 수동 배포를 GitLab Runner 기반 자동 배포로 전환했습니다. 서버와 GitLab 간 통신을 연결하고 배포 절차를 파이프라인으로 구성했습니다. 빌드·검증 러너 통합은 후속 개선 과제로 정리했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Data</span><b>레거시 배치 → Airflow 재구축</b><p>단일 스크립트를 Airflow DAG 9개로 재구성하고 처리기마다 별도 프로세스로 환경변수·import 캐시를 격리했습니다. 일부 외부 API 태스크의 실패를 격리하되 전처리 실패는 배치 실패로 처리하도록 구분했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Infra</span><b>AWS RDS 무중단 버전 업그레이드</b><p>보안 패치가 필요했지만 재부팅 다운타임이 서비스에 부담이라, RDS Blue/Green Deployments로 MariaDB 10.11.9 → 10.11.16을 무중단 적용했습니다.</p></div>
-      <div class="ops-card reveal"><span class="tag">Security</span><b>보안 진단과 접근 경계 검토</b><p>개인정보 안전성·인프라 취약점 진단에 대응했습니다. 서비스와 배치의 접근 권한 및 네트워크 경계를 검토하고 구조 개선을 제안했습니다.</p></div>
+      <div class="ops-card reveal"><span class="tag">Security</span><b>GitLab·PostgreSQL 업그레이드와 HTTPS</b><p>백업·복원과 단계별 업그레이드 뒤 저장소 104개·원본 커밋·DB·암호화 데이터를 대조했습니다. SSL 인증서를 적용하고 서버 러너 9개와 로컬 Git 원격 주소를 HTTPS로 전환해 인증·연결을 검증했습니다.</p></div>
+      <div class="ops-card reveal"><span class="tag">Infrastructure</span><b>웹·API 서버 4대 → 2대 통합</b><p>사용량과 서버 수 기준 보안 비용을 검토해 통합했습니다. 11개 경로의 응답·빌드 결과를 대조하고 시간대·예약 작업·러너를 보존했습니다. 운영 전환 후 빌드 중 API 헬스 응답은 20~60ms를 유지했습니다.</p></div>
+      <div class="ops-card reveal"><span class="tag">Security Operations</span><b>보안 설정 적용과 IPS 도입 검토</b><p>SSH 접근·패스워드 정책·세션 제한·nginx 보안 설정을 백업·문법 검사·순차 검증과 함께 적용했습니다. WAF 관제 결과를 ALB 로그와 교차 확인하고, WAF를 보완할 IPS의 보호 대상·기능·관제 범위·비용을 검토하고 있습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">FinOps</span><b>AWS 비용 연 약 $5,800 절감</b><p>CloudWatch 사용량을 근거로 사양과 인스턴스 아키텍처를 변경했습니다. 위 비용 절감 섹션과 동일한 성과이며 별도로 합산하지 않습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Collaboration</span><b>시니어 개발자 채용 면접 패널 참여</b><p>팀에 합류할 시니어 개발자의 서류 검토와 면접에 참여했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Integration</span><b>SAP 연동 현대화</b><p>RFC 전용 프로토콜은 라이브러리 의존과 디버깅 제약이 커서, ERP 연동을 SAP PO OData API(HTTP) 방식으로 전환해 표준 스택에서 다루도록 했습니다.</p></div>
