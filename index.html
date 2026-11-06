@@ -377,7 +377,7 @@
     <p class="sec-sub">개발·운영한 제품과 최근 구축한 수집·검증 시스템입니다. 병원 약 8만 곳의 데이터를 API·화면에 연결하고 진단검사 1,310만 행의 월별 적재를 구성했습니다.</p>
 
     <!-- 꾹 -->
-    <article class="proj reveal">
+    <article class="proj reveal" id="kkuk">
       <div class="proj-head">
         <div class="proj-kicker">B2B 영업 CRM · 백오피스 · 모바일</div>
         <div class="proj-title">꾹<span class="ko">지능형 영업정보 서비스</span></div>
@@ -392,10 +392,12 @@
           <li><b>병원 대량 조회를 30초에서 0.1초로 단축.</b> 행마다 반복되는 상관 서브쿼리를 CTE로 축약하고 복합 인덱스를 추가했습니다. 실행 계획으로 반복 조회 제거를 확인했습니다.</li>
           <li><b>약 8만 병원의 지역별 매출 비교 조회를 <span class="metric-pill">92초 → 0.3초</span>로 단축.</b> 병원 상세의 매출 백분위 계산을 반복 조인에서 4단계 처리로 분리하고 API와 화면에 반영했습니다.</li>
           <li><b>행정구역 개편으로 누락된 병원 약 1,900건 복구.</b> 지역 코드 연결 단절을 확인하고 행정구역 폴리곤 703개의 신구 코드 매핑과 변환 파이프라인을 수정했습니다. 개편 대응 절차를 운영 문서로 남겼습니다.</li>
+          <li><b>주소와 좌표의 불일치 검증.</b> 기관 이전 뒤 갱신되지 않은 원천 좌표를 주소 지오코딩·주소별 캐시로 보완했습니다. 운영 마스터의 불일치 111곳을 역지오코딩으로 검증하고 단순 중심점 비교에서 생기는 오탐을 피했습니다.</li>
           <li>건강보험심사평가원(심평원)의 병원 공공데이터 이상으로 발생한 <b>알림 1,000건 폭주</b>를 병원별 중복 방지와 임계치 기반 프로시저로 차단했습니다.</li>
           <li>다중 워커의 캐시 불일치를 <b>파일 수정시각을 버전 신호로 사용</b>해 해결했습니다. Mixpanel 이벤트 24종을 정의해 사용자 행동을 수집했습니다.</li>
           <li>WAF 탐지로그 <span class="metric-pill">5,045건</span> 분석 → 공격/오탐 분류 + 차단정책 권고, iOS Universal Link 미동작 원인(Apple CDN) 규명.</li>
-          <li><b>Flutter 지도·방문추천·알림 개편.</b> API와 화면을 함께 구현하고 개발 앱 배포·QA를 진행했습니다. 지도 이동은 건수 조회, 목록은 정지 후 요청하도록 분리하고 캐시·중복 요청 병합으로 전송량을 줄였습니다.</li>
+          <li><b>기존 운영 알림 오류 수정.</b> 메모 알림의 동기·비동기 호출 오류를 찾아 운영 API에 수정 배포했습니다. 신규 알림 탭 개편은 개발 배포로 구분해 검증했습니다.</li>
+          <li><b>Flutter 지도·방문추천·알림 개편.</b> API와 화면을 함께 구현하고 개발 앱 배포·QA를 진행했습니다. 지도 이동은 건수 조회, 목록은 시트가 멈춘 뒤 요청하도록 분리했습니다. 로컬 개발 환경의 동일 지도 이동 10회에서 <b>1.48초·90KB → 0.50초·0.8KB</b>로 줄였습니다.</li>
         </ul>
         <div class="tech-row"><span class="t">FastAPI</span><span class="t">MariaDB</span><span class="t">Airflow</span><span class="t">GIS Remapping</span><span class="t">Flutter/Dart</span><span class="t">React</span><span class="t">Mixpanel</span><span class="t">Firebase</span><span class="t">AWS</span></div>
       </div>
@@ -415,6 +417,7 @@
         <ul class="contrib">
           <li><b>AI 판단과 업무 규칙의 분리.</b> LLM은 소개서 분석과 조건 후보 추천을 맡습니다. 병원 분류·대상 추출·담당자 배정·카드 문구는 규칙과 SQL로 처리하고 발송 시 정책 버전과 조건 스냅샷을 보존합니다.</li>
           <li><b>구조화 출력과 사용자 선택.</b> 응답 스키마·허용 코드 검증을 적용하고 학회는 실제 수집 명칭의 유사 후보로 연결합니다. 사용자가 직접 입력한 조건을 보존하며, AI 실패 시 재시도하거나 AI 없이 진행할 수 있습니다.</li>
+          <li><b>방문추천·알림의 개발 배포와 성능 개선.</b> 알림 탭·배지·푸시 이동을 앱에 연결하고 불필요한 집계·JSON 처리를 줄였습니다. 패키지 히스토리 API는 개발 사용자 1명 기준 <span class="metric-pill">1,251ms → 52ms</span>, 다른 두 사용자는 500→153ms·306→112ms로 개선했습니다.</li>
           <li><b>승인·예약 발송·앱 진행 상태 연결.</b> 서버에서 회사별 승인 권한과 발송 대상을 재검사하고 동시 수정 충돌을 감지합니다. 담당자 변경과 수락·진행 상태를 웹·앱에 연결했습니다.</li>
           <li><b>개발 환경 타깃 조회 <span class="metric-pill">1.3초 → 0.06초</span>.</b> 거래 집계 병목을 조건별 캐시로 줄이고 변경 전후 동일 조건의 결과를 대조했습니다. 거래 집계에는 1시간 캐시를 사용하고 담당자 정보는 매번 조회합니다.</li>
           <li><b>개발 환경 발송 대상 9,000개 병원 저장 <span class="metric-pill">50초 → 0.5초</span>.</b> 승인 시 벌크 INSERT가 행 단위 실행으로 바뀌는 원인을 찾아 처리 구조를 수정했습니다.</li>
@@ -424,7 +427,7 @@
     </article>
 
     <!-- 탁 -->
-    <article class="proj reveal">
+    <article class="proj reveal" id="tack">
       <div class="proj-head">
         <div class="proj-kicker">타겟 마케팅 추천 SaaS</div>
         <div class="proj-title">탁<span class="ko">타겟 마케팅 서비스</span></div>
@@ -458,6 +461,7 @@
         <ul class="contrib">
           <li><b>Snowflake → MariaDB 전면 이관.</b> 29개 테이블·11개 뷰와 병원 공공데이터를 이관하고 47개 파일의 DB 연결 참조를 전환했습니다. 연결 API를 통일해 라우터·서비스의 비즈니스 로직을 유지하고 SQL 방언·문자열 비교 차이를 수정했습니다.</li>
           <li>필터 조건을 SQL로 번역하는 <code>filter_sql</code> 엔진 — must/any/not 버킷을 AND/OR/AND NOT로, 식별자 화이트리스트로 주입 방어. 핵심 뷰 실체화(CTAS+인덱스)로 타겟 COUNT <span class="metric-pill">60초+ → 0.2초 (8만+ 병원 뷰)</span></li>
+          <li><b>종료 서비스의 데이터 보존.</b> 40개 테이블·217만 행을 아카이브하고 원본과 행수·체크섬·DDL 일치를 검증했습니다. 공용 DB·인증서·배치·개발계 의존성을 조사해 종료 대상과 유지 대상을 구분했습니다.</li>
           <li><b>성과분석 재정의.</b> 캠페인 제품과 타겟병원의 교집합으로 성과를 매핑하고 기간집계·병원목록까지 연결해 캠페인 효과를 일관된 기준으로 조회하도록 구현했습니다.</li>
           <li>사용자 데이터 업로드·병원 매핑 전체 구현: <b>16개 엔드포인트</b>, 5단계 마법사, 이름·주소 유사도 매칭과 <b>PII 스캔·차단</b> 적용.</li>
           <li>타겟 추출 엔진과 UX: 변수 카탈로그, 값 검색 미리보기(디바운스 + 무한 스크롤), 필수/선호/제외 조건, 등급별(RBAC) 데이터 가시성.</li>
@@ -545,6 +549,8 @@
           <li><b>인증 장애의 원인 확인과 하류 보호.</b> Snowflake 로그인 오류·인증 정책을 대조해 키페어 거부 원인을 찾고 코드·정책 수정으로 복구했습니다. 전날 매핑 재사용으로 하류 배치를 이어가되 신규 정보 반영 지연을 감수했습니다.</li>
           <li><b>이벤트 시간과 중복·지연 처리.</b> Mixpanel 일 약 1천 건을 UTC 수집 후 KST로 재필터했습니다. 이벤트 ID 중복 제거, 일자별 멱등 재적재, 최근 3일 재수집, 제한 재시도로 지연 이벤트와 호출 제한을 처리했습니다.</li>
           <li><b>운영 일정에 맞춘 마스터 전환.</b> 대표 병원 그룹으로 키·병합 규칙을 재설계하고 개발에서 검증했습니다. 운영의 기존 경로를 유지해 설정으로 전환 시점을 선택하도록 구성했습니다.</li>
+          <li><b>배치 교체 후 인덱스 누락 해결.</b> 매일 맞바꾸는 마스터·백업 테이블의 인덱스 차이로 조회 조건이 달라지는 원인을 확인하고, 운영·개발의 교체 쌍에 동일 인덱스를 적용했습니다.</li>
+          <li><b>개발 미러의 NULL 보존.</b> 벌크 로더가 NULL을 빈 문자열·0으로 바꾸는 경로를 찾아 미러 적재 방식을 수정했습니다. 운영 원본과 키별로 대조해 개발 데이터를 복구하고, 빈 문자열을 사용하는 기존 운영 적재 규칙은 유지했습니다.</li>
           <li><b>호스트와 서비스 수명 관리.</b> Docker Desktop 크래시를 WSL 네이티브 dockerd 전환으로 해결했습니다. 탁 종료 뒤에는 전용 동기화만 제거하고 개발 미러의 실행 이력·스케줄은 보존했습니다.</li>
         </ul>
         <div class="tech-row"><span class="t">Airflow</span><span class="t">Python</span><span class="t">MariaDB</span><span class="t">Snowflake</span><span class="t">GitLab CI</span><span class="t">Docker/WSL</span><span class="t">PowerShell</span></div>
@@ -581,7 +587,7 @@
     <div class="eng-grid">
       <div class="eng-card reveal">
         <div class="ic">🔌</div><h4>교체 가능한 DB 추상화</h4>
-        <p><code>mariadb</code>·<code>snowflake</code> 모듈이 <b>동일한 공개 API</b>(init/get/close pool)를 제공하도록 설계. 덕분에 Snowflake → MariaDB 전면 이관을 라우터·서비스 수정 없이 <b>import 교체만</b>으로 완료.</p>
+        <p><code>mariadb</code>·<code>snowflake</code> 모듈이 <b>동일한 공개 API</b>(init/get/close pool)를 제공하도록 설계. Snowflake → MariaDB 이관에서 <b>비즈니스 로직의 변경 범위를 줄이고</b>, 연결 참조·SQL 방언·문자열 비교 차이를 함께 수정했습니다.</p>
       </div>
       <div class="eng-card reveal">
         <div class="ic">⚡</div><h4>성능을 코드로 증명</h4>
@@ -698,12 +704,14 @@ def month_windows(start: date, stop: date):
     <h2 class="sec-title">코드 너머의 <span class="grad-text">시스템·운영</span></h2>
     <p class="sec-sub">서버 사용량과 요청·배포 결과를 확인하며 인프라를 통합하고, GitLab·DB 업그레이드와 HTTPS 적용으로 개발 기반을 보강했습니다.</p>
     <div class="ops-grid">
-      <div class="ops-card reveal"><span class="tag">CI/CD</span><b>사내 최초 GitLab CI/CD 도입</b><p>운영 대상 EC2의 수동 배포를 GitLab Runner 기반 자동 배포로 전환했습니다. 서버와 GitLab 간 통신을 연결하고 배포 절차를 파이프라인으로 구성했습니다. 빌드·검증 러너 통합은 후속 개선 과제로 정리했습니다.</p></div>
+      <div class="ops-card reveal"><span class="tag">CI/CD</span><b>서비스 GitLab CI/CD 구축</b><p>운영 대상 EC2의 수동 배포를 GitLab Runner 기반 자동 배포로 전환했습니다. 서버와 GitLab 간 통신을 연결하고 배포 절차를 파이프라인으로 구성했습니다. 개발 웹 러너의 등록·태그 오류를 복구하고, 웹·API 서버 통합 때 러너를 이전해 새 서버의 빌드·배포를 검증했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Data</span><b>레거시 배치 → Airflow 재구축</b><p>단일 스크립트를 Airflow DAG 9개로 재구성하고 처리기마다 별도 프로세스로 환경변수·import 캐시를 격리했습니다. 일부 외부 API 태스크의 실패를 격리하되 전처리 실패는 배치 실패로 처리하도록 구분했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Infra</span><b>AWS RDS 무중단 버전 업그레이드</b><p>보안 패치가 필요했지만 재부팅 다운타임이 서비스에 부담이라, RDS Blue/Green Deployments로 MariaDB 10.11.9 → 10.11.16을 무중단 적용했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Security</span><b>GitLab·PostgreSQL 업그레이드와 HTTPS</b><p>백업·복원과 단계별 업그레이드 뒤 저장소 104개·원본 커밋·DB·암호화 데이터를 대조했습니다. SSL 인증서를 적용하고 서버 러너 9개와 로컬 Git 원격 주소를 HTTPS로 전환해 인증·연결을 검증했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Infrastructure</span><b>웹·API 서버 4대 → 2대 통합</b><p>사용량과 서버 수 기준 보안 비용을 검토해 통합했습니다. 11개 경로의 응답·빌드 결과를 대조하고 시간대·예약 작업·러너를 보존했습니다. 운영 전환 후 빌드 중 API 헬스 응답은 20~60ms를 유지했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Security Operations</span><b>보안 설정 적용과 IPS 도입 검토</b><p>SSH 접근·패스워드 정책·세션 제한·nginx 보안 설정을 백업·문법 검사·순차 검증과 함께 적용했습니다. WAF 관제 결과를 ALB 로그와 교차 확인하고, WAF를 보완할 IPS의 보호 대상·기능·관제 범위·비용을 검토하고 있습니다.</p></div>
+      <div class="ops-card reveal"><span class="tag">Access &amp; Configuration</span><b>S3 접근의 IAM 역할 전환</b><p>API 설정을 환경변수로 단일화하고 개발·운영 EC2의 S3 접근을 고정 접근키에서 IAM 역할로 전환했습니다. 업로드·조회·서명 URL·삭제를 실제 경로로 검증했습니다. 첫 배포에서 설정 파일이 삭제된 장애를 백업으로 복구하고 파일 보존·기동 확인 절차를 보완했습니다.</p></div>
+      <div class="ops-card reveal"><span class="tag">Database Operations</span><b>증설 없이 RDS 메모리 압박 완화</b><p>CloudWatch·DB 설정을 대조해 고정 버퍼 할당과 스왑을 분석했습니다. 버퍼풀을 무중단 조정해 <b>가용 메모리 420→765MB, 스왑 490→301MB</b>로 개선했습니다. 인스턴스 증설 없이 운영 여유를 확보했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">FinOps</span><b>AWS 비용 연 약 $5,800 절감</b><p>CloudWatch 사용량을 근거로 사양과 인스턴스 아키텍처를 변경했습니다. 위 비용 절감 섹션과 동일한 성과이며 별도로 합산하지 않습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Collaboration</span><b>시니어 개발자 채용 면접 패널 참여</b><p>팀에 합류할 시니어 개발자의 서류 검토와 면접에 참여했습니다.</p></div>
       <div class="ops-card reveal"><span class="tag">Integration</span><b>SAP 연동 현대화</b><p>RFC 전용 프로토콜은 라이브러리 의존과 디버깅 제약이 커서, ERP 연동을 SAP PO OData API(HTTP) 방식으로 전환해 표준 스택에서 다루도록 했습니다.</p></div>
@@ -716,7 +724,7 @@ def month_windows(start: date, stop: date):
   <div class="wrap">
     <div class="sec-label">Development Workflow · AI 활용</div>
     <h2 class="sec-title">불편을 발견하고 <span class="grad-text">자동화와 AI로 해결합니다</span></h2>
-    <p class="sec-sub">Claude·Codex는 구현과 리뷰를 보조하는 도구로 활용합니다. 요구사항·설계·운영 검증은 직접 책임지며, 반복 실행 절차를 성열봇으로 묶었습니다.</p>
+    <p class="sec-sub">Claude·Codex는 구현과 리뷰를 보조하는 도구로 활용합니다. 요구사항·설계·운영 검증은 직접 책임지며, 반복 실행 절차를 성열봇으로 묶었습니다.</p><p class="sec-sub">PM의 QA·수정을 위해 변경 금지 범위, 푸시 전 검사, 롤백 절차를 문서화했습니다. PM이 수정한 웹 MR을 검토하고 타입 검사·기능 테스트·빌드를 확인한 뒤 개발 환경에 배포했습니다.</p>
     <div class="about-card reveal" id="ai-at-work" style="margin-bottom:24px">
       <h3>AI 활용 역량 · 직접 겪은 면접 업무의 불편을 해결</h3>
       <p>면접관으로 참여하면서 <b>답변을 기억하고, 다음 질문을 생각하고, 그 자리에서 평가까지 해야 하는 부담</b>을 느꼈습니다. 필요한 기능을 직접 정리해 음성인식·후속 질문 추천·평가 초안을 연결한 작은 보조 도구를 자발적으로 만들고 실제 면접에 사용했습니다.</p>
